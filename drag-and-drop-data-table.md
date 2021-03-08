@@ -173,7 +173,93 @@ Replace contents of `src\app\app.component.html` with:
 
 ### Adding Drag and Drop
 
-Before:
+Adding `Drag and Drop` to `src\app\app.component.html`, before:
+
+    <div fxFlex fxLayout="row wrap">
+      <div fxFlex="5"></div>
+      <div fxFlex="50" class="mat-elevation-z8">
+        <table mat-table
+              #dataTable
+              fxFlex
+              [dataSource]="dataSource">
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}}
+            </td>
+          </ng-container>
+
+          <!-- Weight Column -->
+          <ng-container matColumnDef="weight">
+            <th mat-header-cell *matHeaderCellDef> Weight </th>
+            <td mat-cell *matCellDef="let element"> {{element.weight}}
+            </td>
+          </ng-container>
+
+          <!-- Symbol Column -->
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef> Symbol </th>
+            <td mat-cell *matCellDef="let element"> {{element.symbol}}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row
+              *matRowDef="let row;
+              columns: displayedColumns;"></tr>
+
+        </table>
+      </div>
+      <div fxFlex="45"></div>
+    </div>
+
+After:
+
+    <div fxFlex fxLayout="row wrap">
+      <div fxFlex="5"></div>
+      <div fxFlex="50" class="mat-elevation-z8">
+        <table mat-table
+              #dataTable
+              fxFlex
+              [dataSource]="dataSource"
+              cdkDropList
+              (cdkDropListDropped)="dropTable($event)">
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+          </ng-container>
+
+          <!-- Weight Column -->
+          <ng-container matColumnDef="weight">
+            <th mat-header-cell *matHeaderCellDef> Weight </th>
+            <td mat-cell *matCellDef="let element"> {{element.weight}} </td>
+          </ng-container>
+
+          <!-- Symbol Column -->
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef> Symbol </th>
+            <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row
+              *matRowDef="let row;
+              columns: displayedColumns;"
+              cdkDrag
+          ></tr>
+
+          <div *cdkDragPlaceholder></div>
+
+        </table>
+      </div>
+      <div fxFlex="45"></div>
+    </div>
+
+
+Adding `Drag and Drop` to `src\app\app.component.ts`, before:
 
     import { Component } from '@angular/core';
 
