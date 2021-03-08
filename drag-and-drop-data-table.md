@@ -3,6 +3,7 @@
 ## Step 1 - Setup
 
 * https://javascript.plainenglish.io/beautiful-styling-for-drag-and-drop-rows-in-the-angular-datatable-6870768c5a8f
+* https://github.com/matteson/drag-drop-data-table
 
 Create Basic Apps
 
@@ -172,6 +173,39 @@ Replace contents of `src\app\app.component.html` with:
     </div>
 
 ### Adding Drag and Drop
+
+Adding some styling to `src\app\app.component.css`:
+
+    .cdk-drag-preview {
+      box-sizing: border-box;
+      border-radius: 4px;
+      box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px
+                  rgba(0, 0, 0, 0.14), 0 3px 14px 2px
+                  rgba(0, 0, 0, 0.12);
+
+      height: 48px;
+      background-color: white;
+      display: table;
+    }
+
+    .cdk-drag-preview td {
+      flex-grow: 2;
+      font-size: 14px;
+      padding: 4px;
+      vertical-align: middle;
+    }
+
+    .cdk-drag-placeholder {
+      background-color: grey;
+    }
+
+    .cdk-drag-animating {
+      transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    .cdk-drop-list-dragging .mat-row:not(.cdk-drag-placeholder) {
+      transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+    }
 
 Adding `Drag and Drop` to `src\app\app.component.html`, before:
 
